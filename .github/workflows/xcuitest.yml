@@ -39,10 +39,10 @@ on:
       # Leave both blank to fall back to the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY secrets.
       # Values are masked in logs, but GitHub keeps dispatch inputs in the run metadata.
       bs_username:
-        description: "BrowserStack username (optional, overrides secret)"
+        description: "BrowserStack username"
         default: ""
       bs_access_key:
-        description: "BrowserStack access key (optional, overrides secret)"
+        description: "BrowserStack access key"
         default: ""
 
 permissions:
