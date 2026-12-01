@@ -28,8 +28,26 @@ on:
           - bfsi
           - travel
       devices:
-        description: Devices, comma separated ("Name-OS")
+        description: Device and OS version
+        type: choice
         default: iPhone 17-26
+        options:
+          - iPhone 17-26
+          - iPhone 17 Pro-26
+          - iPhone 18 Pro-27
+          - iPhone 16-18
+          - iPhone 16 Pro-18
+          - iPhone 15 Pro-17
+          - iPhone 14-16
+          - iPhone 14 Pro-16
+          - iPhone 14 Pro-26
+          - iPhone 13-15
+          - iPhone 12-17
+          - iPhone 12-14
+          - iPad Pro 11 2025-26
+          - iPad Air 13 2025-18
+          - iPad Pro 12.9 2020-14
+          - iPad 9th-15
       wcag_version:
         description: Accessibility standard
         type: choice
@@ -135,4 +153,9 @@ jobs:
           APP_URL: ${{ vars.APP_URL }}
           CAMERA_INJECTION: ${{ matrix.camera }}
           CAMERA_MEDIA_URL: ${{ vars.CAMERA_MEDIA_URL }}
-        run: scripts/browserstack_run.sh "${{ matrix.name }} #${{ github.run_number }}" "${{ matrix.tests }}"
+          # Passed via env (not pasted into the script text) so quotes/# in values can't break the shell.
+          FLOW_NAME: ${{ matrix.name }}
+          FLOW_TESTS: ${{ matrix.tests }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          scripts/browserstack_run.sh "$FLOW_NAME #$RUN_NUMBER" "$FLOW_TESTS"
