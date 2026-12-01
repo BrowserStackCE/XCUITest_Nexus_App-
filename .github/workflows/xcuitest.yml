@@ -35,6 +35,15 @@ on:
         type: choice
         default: wcag21aa
         options: [wcag21a, wcag21aa, wcag21aaa, wcag22aa, wcag22aaa]
+      # Bring your own BrowserStack account for this run (no repo secrets needed).
+      # Leave both blank to fall back to the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY secrets.
+      # Values are masked in logs, but GitHub keeps dispatch inputs in the run metadata.
+      bs_username:
+        description: "BrowserStack username (optional, overrides secret)"
+        default: ""
+      bs_access_key:
+        description: "BrowserStack access key (optional, overrides secret)"
+        default: ""
 
 permissions:
   contents: read
@@ -96,14 +105,30 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Mask credentials
+      - name: Resolve and mask credentials
+        # Credentials typed into "Run workflow" win; otherwise repo secrets are used.
+        # Values travel via env (never pasted into the script text) and are masked
+        # BEFORE being exported to later steps, so they cannot appear in logs.
+        env:
+          IN_USER: ${{ github.event.inputs.bs_username }}
+          IN_KEY: ${{ github.event.inputs.bs_access_key }}
+          SECRET_USER: ${{ secrets.BROWSERSTACK_USERNAME }}
+          SECRET_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: |
-          echo "::add-mask::${{ secrets.BROWSERSTACK_USERNAME }}"
-          echo "::add-mask::${{ secrets.BROWSERSTACK_ACCESS_KEY }}"
+          BS_USER="${IN_USER:-$SECRET_USER}"
+          BS_KEY="${IN_KEY:-$SECRET_KEY}"
+          if [ -z "$BS_USER" ] || [ -z "$BS_KEY" ]; then
+            echo "::error::No BrowserStack credentials. Enter them in 'Run workflow', or add BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY as repo secrets."
+            exit 1
+          fi
+          echo "::add-mask::$BS_USER"
+          echo "::add-mask::$BS_KEY"
+          {
+            echo "BROWSERSTACK_USERNAME=$BS_USER"
+            echo "BROWSERSTACK_ACCESS_KEY=$BS_KEY"
+          } >> "$GITHUB_ENV"
       - name: Run on BrowserStack
         env:
-          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
-          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
           # Optional repository variables (Settings -> Variables):
           #   APP_URL          bs:// id of an already uploaded app (skips the upload)
           #   CAMERA_MEDIA_URL bs:// id of media for camera injection
