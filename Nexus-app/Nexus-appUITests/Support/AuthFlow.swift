@@ -23,7 +23,10 @@ extension NexusUITestCase {
     }
 
     func enterOTP(_ code: String = NexusData.otp) {
-        enter(code, into: field("Digit 1 of 6"))
+        // The OTP boxes are six separate fields; typing all digits into the first one does not fill them.
+        for (index, digit) in code.enumerated() {
+            enter(String(digit), into: field("Digit \(index + 1) of 6"))
+        }
     }
 
     func completeOTP() {

@@ -10,13 +10,18 @@ final class EcommerceCartUITests: EcommerceUITestCase {
 
     func testAddToCartUpdatesCartAndSummary() {
         addHeadphonesToCart()
+        goBack() // product detail has no tab bar
         tapTab("Cart")
-        assertVisible(["ITEMS", "SUMMARY", "$79.99", "$6.40", "Free", "$86.39"])
+        assertVisible(["$79.99", "$6.40", "Free", "$86.39"])
+        // Section headers render upper-cased from the cells, so match them case-insensitively.
+        waitFor(app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Items'")).firstMatch)
+        waitFor(app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Summary'")).firstMatch)
         XCTAssertTrue(button("Proceed to checkout").exists)
     }
 
     func testIncrementAndDecrementQuantityRecalculatesTotals() {
         addHeadphonesToCart()
+        goBack() // product detail has no tab bar
         tapTab("Cart")
         tap(app.buttons["Increment"])
         assertVisible(["$159.98", "$12.80", "$172.78"])
@@ -30,6 +35,7 @@ final class EcommerceCartUITests: EcommerceUITestCase {
         tap(button("Smart Watch, $149.00"))
         tap(button("Add to cart"))
         waitFor(button("Added to cart"))
+        goBack() // product detail has no tab bar
         tapTab("Cart")
         XCTAssertTrue(labelBeginsWith(.any, "Wireless Headphones").exists)
         XCTAssertTrue(labelBeginsWith(.any, "Smart Watch").exists)
