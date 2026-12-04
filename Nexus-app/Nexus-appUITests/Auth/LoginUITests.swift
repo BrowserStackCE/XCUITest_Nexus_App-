@@ -17,7 +17,9 @@ final class LoginUITests: NexusUITestCase {
         enter(NexusData.email, into: field("Email address"))
         XCTAssertFalse(button("Sign In").isEnabled)
         enter(NexusData.password, into: app.secureTextFields["Password"])
-        XCTAssertTrue(button("Sign In").isEnabled)
+        let signIn = button("Sign In")
+        let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: signIn)
+        XCTAssertEqual(XCTWaiter().wait(for: [enabled], timeout: timeout), .completed, "Sign In should be enabled once both fields are filled")
     }
 
     func testInvalidEmailShowsValidationMessage() {

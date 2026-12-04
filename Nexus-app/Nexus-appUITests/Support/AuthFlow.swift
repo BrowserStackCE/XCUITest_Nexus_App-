@@ -23,7 +23,12 @@ extension NexusUITestCase {
     }
 
     func enterOTP(_ code: String = NexusData.otp) {
-        enter(code, into: field("Digit 1 of 6"))
+        // The OTP boxes auto-advance focus after each digit; typing the whole code into box 1
+        // scrambles it. Focus box 1, then type one digit at a time into the focused box.
+        tap(field("Digit 1 of 6"))
+        for digit in code {
+            app.typeText(String(digit))
+        }
     }
 
     func completeOTP() {
