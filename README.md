@@ -79,6 +79,17 @@ curl -u "$BROWSERSTACK_USERNAME:$BROWSERSTACK_ACCESS_KEY" \
 
 Results appear in the App Automate dashboard under the project **Nexus_XCUI test**.
 
+### Run from GitHub Actions with your own credentials
+
+`.github/workflows/xcuitest.yml` runs the suite on **your own** BrowserStack account.
+
+1. **Actions > Nexus XCUITest on BrowserStack > Run workflow**.
+2. Type your BrowserStack username and access key into the `bs_username` / `bs_access_key` fields. No repo secrets needed.
+   (Alternative: leave them blank and set `BROWSERSTACK_USERNAME` / `BROWSERSTACK_ACCESS_KEY` as repository secrets.)
+3. Optional repository variables (**Variables** tab): `APP_URL`, `CAMERA_MEDIA_URL`.
+
+Credentials are masked in logs before any other step uses them and are passed to `curl` on stdin, so they never appear on a command line. The run fails fast if none are provided. Note: GitHub keeps manual-run inputs in the run's metadata (visible to people with access to the run), and push/PR-triggered runs cannot take inputs, so they still need the secrets.
+
 ## Keeping tests in sync with new app versions (`update-locators` skill)
 
 When a new version of the app is uploaded, labels, tab names or flows may change. The `skills/update-locators/` folder holds a repeatable procedure plus a checker script that finds the tests that would break.

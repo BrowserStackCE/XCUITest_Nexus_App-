@@ -53,16 +53,15 @@ on:
         type: choice
         default: wcag21aa
         options: [wcag21a, wcag21aa, wcag21aaa, wcag22aa, wcag22aaa]
-      # Required for manual runs: run on your own BrowserStack account.
-      # Values are masked in logs, but workflow inputs stay visible on the run page.
+      # Optional: bring your own BrowserStack account for this run.
+      # Leave blank to use the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY repo secrets.
+      # Read and masked inside the script (never via env:), so they are not printed in logs.
       bs_username:
-        description: Your BrowserStack username
-        type: string
-        required: true
+        description: "BrowserStack username (optional)"
+        default: ""
       bs_access_key:
-        description: Your BrowserStack access key
-        type: string
-        required: true
+        description: "BrowserStack access key (optional)"
+        default: ""
 
 permissions:
   contents: read
@@ -92,11 +91,11 @@ jobs:
           def t(*names): return ",".join(T + n for n in names)
           rows = [
             # key, display name, tests, camera injection
-            ("image", "Image Injection", t("StandaloneImageInjectionUITests"), "true"),
-            ("video", "Video Injection", t("StandaloneVideoInjectionUITests"), "true"),
-            ("audio", "Audio Injection (file picker)", t("StandaloneAudioInjectionUITests"), "false"),
-            ("file", "File Upload and Download", t("StandaloneMediaUITests"), "false"),
-            ("qr", "QR Scanner - camera injection", t("StandaloneQRScannerUITests"), "true"),
+            ("image", "Image injection", t("StandaloneImageInjectionUITests"), "true"),
+            ("video", "Video injection", t("StandaloneVideoInjectionUITests"), "true"),
+            ("audio", "Audio injection", t("StandaloneAudioInjectionUITests"), "false"),
+            ("file", "File transfer", t("StandaloneMediaUITests"), "false"),
+            ("qr", "QR scanner", t("StandaloneQRScannerUITests"), "true"),
             ("biometric", "Biometric", t("StandaloneBiometricUITests"), "false"),
             ("network", "Network and GPS", t("StandaloneNetworkUITests", "StandaloneGPSUITests"), "false"),
             ("auth", "Auth", t("LoginUITests", "OTPVerificationUITests"), "false"),
@@ -107,19 +106,10 @@ jobs:
             ("travel", "Travel", t("TravelHomeUITests", "TravelFlightSearchUITests", "TravelHotelSearchUITests", "TravelTripsUITests", "TravelBookingUITests"), "false"),
           ]
           flow = os.environ["FLOW"]
-          if flow == "all":
-            # Everything in ONE build: one app/suite upload, one BrowserStack build.
-            include = [{
-              "key": "all",
-              "name": "All tests",
-              "tests": "",  # empty = run the whole suite
-              "camera": "true",
-            }]
-          else:
-            include = [
-              {"key": k, "name": n, "tests": ts, "camera": c}
-              for k, n, ts, c in rows if k == flow
-            ]
+          include = [
+            {"key": k, "name": n, "tests": ts, "camera": c}
+            for k, n, ts, c in rows if flow in ("all", k)
+          ]
           print("matrix=" + json.dumps({"include": include}))
           PY
 
@@ -133,32 +123,31 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-      # Mask first, before any other step can print a value. Inputs override secrets.
-      # Values are read from env (never interpolated into the script) and the
-      # resolved pair is exported to later steps via GITHUB_ENV.
       - name: Resolve and mask credentials
+        # Credentials typed into "Run workflow" win; otherwise repo secrets are used.
+        # Typed values are read from the event payload file inside the script, never via
+        # env: or ${{ }}, so they are not echoed in the step header. They are masked
+        # immediately, before anything else runs or is exported.
         env:
-          IN_USER: ${{ github.event.inputs.bs_username }}
-          IN_KEY: ${{ github.event.inputs.bs_access_key }}
           SECRET_USER: ${{ secrets.BROWSERSTACK_USERNAME }}
           SECRET_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: |
-          for v in "$IN_USER" "$IN_KEY" "$SECRET_USER" "$SECRET_KEY"; do
-            [ -n "$v" ] && echo "::add-mask::$v"
-          done
-          U="${IN_USER:-$SECRET_USER}"
-          K="${IN_KEY:-$SECRET_KEY}"
-          if [ -z "$U" ] || [ -z "$K" ]; then
-            echo "::error::No BrowserStack credentials. Manual runs require the bs_username and bs_access_key inputs; push/PR runs need the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY secrets."
+          set +x
+          IN_USER=$(jq -r '.inputs.bs_username // empty' "$GITHUB_EVENT_PATH")
+          IN_KEY=$(jq -r '.inputs.bs_access_key // empty' "$GITHUB_EVENT_PATH")
+          [ -n "$IN_USER" ] && echo "::add-mask::$IN_USER"
+          [ -n "$IN_KEY" ] && echo "::add-mask::$IN_KEY"
+          BS_USER="${IN_USER:-$SECRET_USER}"
+          BS_KEY="${IN_KEY:-$SECRET_KEY}"
+          if [ -z "$BS_USER" ] || [ -z "$BS_KEY" ]; then
+            echo "::error::No BrowserStack credentials. Enter them in 'Run workflow', or add BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY as repo secrets."
             exit 1
           fi
-          if { [ -n "$IN_USER" ] && [ -z "$IN_KEY" ]; } || { [ -z "$IN_USER" ] && [ -n "$IN_KEY" ]; }; then
-            echo "::error::Provide both bs_username and bs_access_key, or neither."
-            exit 1
-          fi
+          echo "::add-mask::$BS_USER"
+          echo "::add-mask::$BS_KEY"
           {
-            echo "BROWSERSTACK_USERNAME=$U"
-            echo "BROWSERSTACK_ACCESS_KEY=$K"
+            echo "BROWSERSTACK_USERNAME=$BS_USER"
+            echo "BROWSERSTACK_ACCESS_KEY=$BS_KEY"
           } >> "$GITHUB_ENV"
       - name: Run on BrowserStack
         env:
@@ -168,4 +157,9 @@ jobs:
           APP_URL: ${{ vars.APP_URL }}
           CAMERA_INJECTION: ${{ matrix.camera }}
           CAMERA_MEDIA_URL: ${{ vars.CAMERA_MEDIA_URL }}
-        run: scripts/browserstack_run.sh "${{ matrix.name }} #${{ github.run_number }}" "${{ matrix.tests }}"
+          # Passed via env (not pasted into the script text) so quotes/# in values can't break the shell.
+          FLOW_NAME: ${{ matrix.name }}
+          FLOW_TESTS: ${{ matrix.tests }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          scripts/browserstack_run.sh "$FLOW_NAME #$RUN_NUMBER" "$FLOW_TESTS"
