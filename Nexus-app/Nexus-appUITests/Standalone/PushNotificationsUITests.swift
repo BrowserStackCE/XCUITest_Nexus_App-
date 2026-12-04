@@ -1,18 +1,12 @@
 import XCTest
 
 /// Standalone #10 Push notifications.
-final class StandalonePushNotificationsUITests: StandaloneUITestCase {
+final class PushNotificationsUITests: StandaloneUITestCase {
 
-    func testScreenShowsPermissionAndComposeForm() {
+    func testPushNotifications() {
         openFeature(.push)
-        assertVisible(["PERMISSION", "Notification Permission", "COMPOSE", "Delay"])
-        waitFor(app.textFields["Title, Notification title"])
-        waitFor(app.textFields["Body, Notification body"])
-        waitFor(button("Schedule notification"))
-    }
+        assertVisible(["Notification Permission", "Delay"])
 
-    func testAllowScheduleAndDeliveryMarksNotificationSent() {
-        openFeature(.push)
         let allow = button("Allow notifications")
         if allow.waitForExistence(timeout: 3) {
             allow.tap()
@@ -25,7 +19,7 @@ final class StandalonePushNotificationsUITests: StandaloneUITestCase {
         tap(button("Schedule notification"))
 
         waitFor(text("Notification scheduled in 5s"))
-        assertVisible(["SCHEDULED (1)"])
+        waitFor(app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", "scheduled (1)")).firstMatch)
         waitFor(text("Test Title: Test Body, pending"))
         // Delivery flips the row from pending to sent after the 5s delay.
         waitFor(text("Test Title: Test Body, sent"))

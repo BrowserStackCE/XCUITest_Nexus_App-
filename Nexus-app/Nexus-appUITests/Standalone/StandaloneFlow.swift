@@ -1,4 +1,5 @@
 import XCTest
+import BrowserStackTestHelper
 
 /// Standalone demo shared steps (no login required, PRD 3.7).
 class StandaloneUITestCase: NexusUITestCase {
@@ -31,6 +32,23 @@ class StandaloneUITestCase: NexusUITestCase {
         let expectation = XCTNSPredicateExpectation(predicate: hittable, object: element)
         XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: timeout), .completed,
                        "Element never became hittable: \(element)", file: file, line: line)
+    }
+
+    /// Switches the camera feed to an image that was uploaded to the BrowserStack run (a media id such as
+    /// "media://<id>" or "bs://<id>"), using BrowserStackTestHelper. Call it before the camera opens or
+    /// while it is showing; it only works in a BrowserStack session with camera injection enabled.
+    func injectCameraImage(_ imageName: String, file: StaticString = #filePath, line: UInt = #line) {
+        let injector = InjectorFactory.createInstance()
+        let done = expectation(description: "inject image \(imageName)")
+        var response: TestHelperResponse?
+        injector.injectImage(imageName: imageName) { result in
+            response = result
+            done.fulfill()
+        }
+        wait(for: [done], timeout: timeout)
+        XCTAssertEqual(response?.isSuccess, true,
+                       "Image injection failed: \(response?.statusCode ?? -1) \(response?.message ?? "no response")",
+                       file: file, line: line)
     }
 
     /// Takes a photo in the system camera and confirms it. With camera media injection enabled for the

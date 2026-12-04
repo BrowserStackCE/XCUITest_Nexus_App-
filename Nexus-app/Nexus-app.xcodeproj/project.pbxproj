@@ -23,10 +23,16 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXBuildFile section */
+		7B1A00022F00000100AABB02 /* BrowserStackTestHelper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B1A00012F00000100AABB01 /* BrowserStackTestHelper.xcframework */; };
+		7B1A00032F00000100AABB03 /* BrowserStackTestHelper.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 7B1A00012F00000100AABB01 /* BrowserStackTestHelper.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		3AFE06ED30A5E6FF00DC4DDB /* Nexus-app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Nexus-app.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3AFE06FB30A5E70100DC4DDB /* Nexus-appTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Nexus-appTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3AFE070530A5E70100DC4DDB /* Nexus-appUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Nexus-appUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B1A00012F00000100AABB01 /* BrowserStackTestHelper.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = BrowserStackTestHelper.xcframework; path = ../BrowserStackTestHelper.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -47,6 +53,20 @@
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		7B1A00042F00000100AABB04 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				7B1A00032F00000100AABB03 /* BrowserStackTestHelper.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		3AFE06EA30A5E6FF00DC4DDB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -66,6 +86,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7B1A00022F00000100AABB02 /* BrowserStackTestHelper.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +99,7 @@
 				3AFE06EF30A5E6FF00DC4DDB /* Nexus-app */,
 				3AFE06FE30A5E70100DC4DDB /* Nexus-appTests */,
 				3AFE070830A5E70100DC4DDB /* Nexus-appUITests */,
+				7B1A00012F00000100AABB01 /* BrowserStackTestHelper.xcframework */,
 				3AFE06EE30A5E6FF00DC4DDB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -147,6 +169,7 @@
 				3AFE070130A5E70100DC4DDB /* Sources */,
 				3AFE070230A5E70100DC4DDB /* Frameworks */,
 				3AFE070330A5E70100DC4DDB /* Resources */,
+				7B1A00042F00000100AABB04 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);

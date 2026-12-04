@@ -27,6 +27,14 @@ API="https://api-cloud.browserstack.com/app-automate"
 # curl -K reads the credentials from stdin so they never appear in argv.
 bs_curl() { printf 'user = "%s"\n' "$AUTH" | curl -sS --fail-with-body -K - "$@"; }
 
+# Camera injection media: use CAMERA_MEDIA_URL if given, otherwise upload the sample image.
+# The id is also written into the test bundle (inject-image.txt) for BrowserStackTestHelper.
+if [ "${CAMERA_INJECTION:-}" = "true" ] && [ -z "${CAMERA_MEDIA_URL:-}" ] && [ -f "$CAMERA_MEDIA_FILE" ]; then
+  echo "Uploading camera media ($CAMERA_MEDIA_FILE)..."
+  CAMERA_MEDIA_URL=$(bs_curl -X POST "$API/upload-media" -F "file=@$CAMERA_MEDIA_FILE" | python3 -c 'import sys,json;print(json.load(sys.stdin)["media_url"])')
+  export CAMERA_MEDIA_URL
+fi
+
 echo "Building test runner..."
 (
   cd Nexus-app
@@ -35,6 +43,12 @@ echo "Building test runner..."
     -sdk iphoneos -configuration Debug -destination 'generic/platform=iOS' \
     -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
   cd build/Build/Products/Debug-iphoneos
+  BUNDLE=Nexus-appUITests-Runner.app/PlugIns/Nexus-appUITests.xctest
+  if [ -n "${CAMERA_MEDIA_URL:-}" ]; then
+    printf '%s' "$CAMERA_MEDIA_URL" > "$BUNDLE/inject-image.txt"
+  else
+    rm -f "$BUNDLE/inject-image.txt"
+  fi
   rm -f ../Nexus-appUITests-Runner.zip
   zip -qr ../Nexus-appUITests-Runner.zip Nexus-appUITests-Runner.app
 )
@@ -43,12 +57,6 @@ echo "Building test runner..."
 if [ -z "${APP_URL:-}" ]; then
   echo "Uploading app..."
   APP_URL=$(bs_curl -X POST "$API/upload" -F "file=@$APP_PATH" | python3 -c 'import sys,json;print(json.load(sys.stdin)["app_url"])')
-fi
-# Camera injection media: use CAMERA_MEDIA_URL if given, otherwise upload the sample image.
-if [ "${CAMERA_INJECTION:-}" = "true" ] && [ -z "${CAMERA_MEDIA_URL:-}" ] && [ -f "$CAMERA_MEDIA_FILE" ]; then
-  echo "Uploading camera media ($CAMERA_MEDIA_FILE)..."
-  CAMERA_MEDIA_URL=$(bs_curl -X POST "$API/upload-media" -F "file=@$CAMERA_MEDIA_FILE" | python3 -c 'import sys,json;print(json.load(sys.stdin)["media_url"])')
-  export CAMERA_MEDIA_URL
 fi
 echo "Uploading test suite..."
 SUITE_URL=$(bs_curl -X POST "$API/xcuitest/v2/test-suite" \
@@ -72,6 +80,9 @@ p = {
     "accessibility": True,        # a11y scan on every run
     "accessibilityOptions": {"wcagVersion": e.get("WCAG_VERSION") or "wcag21aa"},
 }
+# Biometric pass/fail uses BrowserStack's sensor instrumentation, which needs the app re-signed.
+p["enableBiometric"] = True
+p["resignApp"] = True
 if e["ONLY_TESTING"]:
     p["only-testing"] = [t.strip() for t in e["ONLY_TESTING"].split(",") if t.strip()]
 # Camera injection needs an uploaded media id (bs://...). Audio injection is not

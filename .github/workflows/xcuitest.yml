@@ -20,9 +20,12 @@ on:
           - file
           - qr
           - biometric
+          - gps
+          - geolocation
           - network
+          - push
+          - otp
           - auth
-          - global
           - ecommerce
           - healthcare
           - bfsi
@@ -91,19 +94,22 @@ jobs:
           def t(*names): return ",".join(T + n for n in names)
           rows = [
             # key, display name, tests, camera injection
-            ("image", "Image injection", t("StandaloneImageInjectionUITests"), "true"),
-            ("video", "Video injection", t("StandaloneVideoInjectionUITests"), "true"),
-            ("audio", "Audio injection", t("StandaloneAudioInjectionUITests"), "false"),
-            ("file", "File transfer", t("StandaloneMediaUITests"), "false"),
-            ("qr", "QR scanner", t("StandaloneQRScannerUITests"), "true"),
-            ("biometric", "Biometric", t("StandaloneBiometricUITests"), "false"),
-            ("network", "Network and GPS", t("StandaloneNetworkUITests", "StandaloneGPSUITests"), "false"),
+            ("image", "Image Injection", t("ImageInjectionUITests"), "true"),
+            ("video", "Video Injection", t("VideoInjectionUITests"), "true"),
+            ("audio", "Audio Injection (file picker)", t("AudioInjectionUITests"), "false"),
+            ("file", "File Upload and Download", t("FileTransferUITests"), "false"),
+            ("qr", "QR Scanner", t("QRScannerUITests"), "true"),
+            ("biometric", "Biometric", t("BiometricUITests"), "false"),
+            ("gps", "GPS", t("GPSUITests"), "false"),
+            ("geolocation", "IP Geolocation", t("IPGeolocationUITests"), "false"),
+            ("network", "Network", t("NetworkUITests"), "false"),
+            ("push", "Push Notifications", t("PushNotificationsUITests"), "false"),
+            ("otp", "OTP", t("OTPUITests"), "false"),
             ("auth", "Auth", t("LoginUITests", "OTPVerificationUITests"), "false"),
-            ("global", "Global", t("GlobalBehaviourUITests"), "false"),
-            ("ecommerce", "Ecommerce", t("EcommerceBrowseUITests", "EcommerceCartUITests", "EcommerceCheckoutUITests", "EcommerceProfileUITests"), "false"),
-            ("healthcare", "Healthcare", t("HealthcareHomeUITests", "HealthcareAppointmentsUITests", "HealthcareRecordsUITests", "HealthcareNearbyAndProfileUITests"), "false"),
-            ("bfsi", "BFSI", t("BFSIDashboardUITests", "BFSIAccountDetailUITests", "BFSIATMFinderUITests", "BFSITransferUITests", "BFSIApplePayUITests", "BFSIKYCUITests", "BFSIProfileUITests"), "false"),
-            ("travel", "Travel", t("TravelHomeUITests", "TravelFlightSearchUITests", "TravelHotelSearchUITests", "TravelTripsUITests", "TravelBookingUITests"), "false"),
+            ("ecommerce", "Ecommerce end to end", t("EcommerceEndToEndUITests"), "false"),
+            ("healthcare", "Healthcare end to end", t("HealthcareEndToEndUITests"), "false"),
+            ("bfsi", "BFSI end to end", t("BFSIEndToEndUITests"), "false"),
+            ("travel", "Travel end to end", t("TravelEndToEndUITests"), "false"),
           ]
           flow = os.environ["FLOW"]
           include = [

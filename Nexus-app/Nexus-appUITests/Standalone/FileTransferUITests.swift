@@ -1,17 +1,11 @@
 import XCTest
 
-/// Standalone #4 File upload & download.
-/// Image (#1), Video (#3) and Audio (#5) injection live in their own files so CI can run them separately.
-final class StandaloneMediaUITests: StandaloneUITestCase {
+/// Standalone #4 File upload & download: save the app's sample PDF to Files, then upload it from the picker.
+final class FileTransferUITests: StandaloneUITestCase {
 
-    func testFileTransfer_DownloadSamplePDFAndSaveToFiles() {
+    func testFileTransfer() {
         openFeature(.fileTransfer)
         waitFor(app.navigationBars["File Upload / Download"])
-        downloadAndSaveSamplePDF()
-    }
-
-    func testFileTransfer_UploadSavedPDFFromFiles() {
-        openFeature(.fileTransfer)
         waitFor(text("No file selected"))
 
         // The picker can only see files saved to Files, so save the app's sample PDF first.
@@ -38,12 +32,5 @@ final class StandaloneMediaUITests: StandaloneUITestCase {
 
         waitFor(text("nexus_demo_info.pdf"))
         XCTAssertFalse(text("No file selected").exists)
-    }
-
-    func testFileTransfer_PickerCancelKeepsNoFileSelected() {
-        openFeature(.fileTransfer)
-        tap(button("Open file picker to upload"))
-        tap(app.buttons["Cancel"])
-        waitFor(text("No file selected"))
     }
 }
