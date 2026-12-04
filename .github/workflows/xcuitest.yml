@@ -53,14 +53,14 @@ on:
         type: choice
         default: wcag21aa
         options: [wcag21a, wcag21aa, wcag21aaa, wcag22aa, wcag22aaa]
-      # Bring your own BrowserStack account for this run (no repo secrets needed).
-      # Leave both blank to fall back to the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY secrets.
-      # Values are masked in logs, but GitHub keeps dispatch inputs in the run metadata.
+      # Optional: bring your own BrowserStack account for this run.
+      # Leave blank to use the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY repo secrets.
+      # Read and masked inside the script (never via env:), so they are not printed in logs.
       bs_username:
-        description: "BrowserStack username"
+        description: "BrowserStack username (optional)"
         default: ""
       bs_access_key:
-        description: "BrowserStack access key"
+        description: "BrowserStack access key (optional)"
         default: ""
 
 permissions:
@@ -125,14 +125,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Resolve and mask credentials
         # Credentials typed into "Run workflow" win; otherwise repo secrets are used.
-        # Values travel via env (never pasted into the script text) and are masked
-        # BEFORE being exported to later steps, so they cannot appear in logs.
+        # Typed values are read from the event payload file inside the script, never via
+        # env: or ${{ }}, so they are not echoed in the step header. They are masked
+        # immediately, before anything else runs or is exported.
         env:
-          IN_USER: ${{ github.event.inputs.bs_username }}
-          IN_KEY: ${{ github.event.inputs.bs_access_key }}
           SECRET_USER: ${{ secrets.BROWSERSTACK_USERNAME }}
           SECRET_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: |
+          set +x
+          IN_USER=$(jq -r '.inputs.bs_username // empty' "$GITHUB_EVENT_PATH")
+          IN_KEY=$(jq -r '.inputs.bs_access_key // empty' "$GITHUB_EVENT_PATH")
+          [ -n "$IN_USER" ] && echo "::add-mask::$IN_USER"
+          [ -n "$IN_KEY" ] && echo "::add-mask::$IN_KEY"
           BS_USER="${IN_USER:-$SECRET_USER}"
           BS_KEY="${IN_KEY:-$SECRET_KEY}"
           if [ -z "$BS_USER" ] || [ -z "$BS_KEY" ]; then
