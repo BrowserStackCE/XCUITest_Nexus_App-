@@ -45,7 +45,7 @@ echo "Uploading test suite..."
 SUITE_URL=$(bs_curl -X POST "$API/xcuitest/v2/test-suite" \
   -F "file=@Nexus-app/build/Build/Products/Nexus-appUITests-Runner.zip" | python3 -c 'import sys,json;print(json.load(sys.stdin)["test_suite_url"])')
 
-PAYLOAD=$(BUILD_NAME="$BUILD_NAME" ONLY_TESTING="$ONLY_TESTING" DEVICES="$DEVICES" APP_URL="$APP_URL" \
+PAYLOAD=$(BUILD_NAME="$BUILD_NAME" ONLY_TESTING="$ONLY_TESTING" DEVICES="$DEVICES" APP_URL="$APP_URL" BIOMETRIC="${BIOMETRIC:-false}" \
   SUITE_URL="$SUITE_URL" PROJECT_NAME="$PROJECT_NAME" python3 - <<'PY'
 import json, os
 e = os.environ
@@ -70,6 +70,10 @@ if e["ONLY_TESTING"]:
 if e.get("CAMERA_INJECTION") == "true" and e.get("CAMERA_MEDIA_URL"):
     p["enableCameraImageInjection"] = True
     p["cameraInjectionMedia"] = e["CAMERA_MEDIA_URL"]
+# Biometric tests tap BrowserStack's injected Pass/Fail/Cancel alert, which only appears when
+# biometric authentication is enabled for the build.
+if e.get("BIOMETRIC") == "true":
+    p["enableBiometric"] = True
 print(json.dumps(p))
 PY
 )

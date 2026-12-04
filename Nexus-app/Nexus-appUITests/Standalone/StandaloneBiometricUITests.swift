@@ -28,11 +28,12 @@ final class StandaloneBiometricUITests: StandaloneUITestCase {
         waitFor(button("Reset biometric test"))
     }
 
-    func testBiometricCancelLeavesNoResult() {
+    func testBiometricCancelShowsCancelledByUser() {
         openFeature(.biometric)
         tap(button("Run biometric authentication test"))
         tap(app.alerts["Biometric Authentication"].buttons["Cancel"])
+        waitFor(text("Failed"))
+        waitFor(text("Cancelled by user."))
         XCTAssertFalse(text("Success").exists)
-        XCTAssertFalse(text("Failed").exists)
     }
 }
