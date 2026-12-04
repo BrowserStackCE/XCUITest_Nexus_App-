@@ -98,7 +98,7 @@ jobs:
             ("qr", "QR scanner", t("StandaloneQRScannerUITests"), "true", "false"),
             ("biometric", "Biometric", t("StandaloneBiometricUITests"), "false", "true"),
             ("network", "Network and GPS", t("StandaloneNetworkUITests", "StandaloneGPSUITests"), "false", "false"),
-            ("auth", "Auth", t("LoginUITests", "OTPVerificationUITests"), "false", "false"),
+            ("auth", "Auth", t("LoginUITests", "OTPVerificationUITests", "StandaloneOTPUITests"), "false", "false"),
             ("global", "Global", t("GlobalBehaviourUITests"), "false", "false"),
             ("ecommerce", "Ecommerce", t("EcommerceBrowseUITests", "EcommerceCartUITests", "EcommerceCheckoutUITests", "EcommerceProfileUITests"), "false", "false"),
             ("healthcare", "Healthcare", t("HealthcareHomeUITests", "HealthcareAppointmentsUITests", "HealthcareRecordsUITests", "HealthcareNearbyAndProfileUITests"), "false", "false"),
