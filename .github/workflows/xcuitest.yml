@@ -28,13 +28,41 @@ on:
           - bfsi
           - travel
       devices:
-        description: Devices, comma separated ("Name-OS")
+        description: Device and OS version
+        type: choice
         default: iPhone 17-26
+        options:
+          - iPhone 17-26
+          - iPhone 17 Pro-26
+          - iPhone 18 Pro-27
+          - iPhone 16-18
+          - iPhone 16 Pro-18
+          - iPhone 15 Pro-17
+          - iPhone 14-16
+          - iPhone 14 Pro-16
+          - iPhone 14 Pro-26
+          - iPhone 13-15
+          - iPhone 12-17
+          - iPhone 12-14
+          - iPad Pro 11 2025-26
+          - iPad Air 13 2025-18
+          - iPad Pro 12.9 2020-14
+          - iPad 9th-15
       wcag_version:
         description: Accessibility standard
         type: choice
         default: wcag21aa
         options: [wcag21a, wcag21aa, wcag21aaa, wcag22aa, wcag22aaa]
+      # Required for manual runs: run on your own BrowserStack account.
+      # Values are masked in logs, but workflow inputs stay visible on the run page.
+      bs_username:
+        description: Your BrowserStack username
+        type: string
+        required: true
+      bs_access_key:
+        description: Your BrowserStack access key
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -64,11 +92,11 @@ jobs:
           def t(*names): return ",".join(T + n for n in names)
           rows = [
             # key, display name, tests, camera injection
-            ("image", "Image injection", t("StandaloneImageInjectionUITests"), "true"),
-            ("video", "Video injection", t("StandaloneVideoInjectionUITests"), "true"),
-            ("audio", "Audio injection", t("StandaloneAudioInjectionUITests"), "false"),
-            ("file", "File transfer", t("StandaloneMediaUITests"), "false"),
-            ("qr", "QR scanner", t("StandaloneQRScannerUITests"), "true"),
+            ("image", "Image Injection", t("StandaloneImageInjectionUITests"), "true"),
+            ("video", "Video Injection", t("StandaloneVideoInjectionUITests"), "true"),
+            ("audio", "Audio Injection (file picker)", t("StandaloneAudioInjectionUITests"), "false"),
+            ("file", "File Upload and Download", t("StandaloneMediaUITests"), "false"),
+            ("qr", "QR Scanner - camera injection", t("StandaloneQRScannerUITests"), "true"),
             ("biometric", "Biometric", t("StandaloneBiometricUITests"), "false"),
             ("network", "Network and GPS", t("StandaloneNetworkUITests", "StandaloneGPSUITests"), "false"),
             ("auth", "Auth", t("LoginUITests", "OTPVerificationUITests"), "false"),
@@ -79,10 +107,19 @@ jobs:
             ("travel", "Travel", t("TravelHomeUITests", "TravelFlightSearchUITests", "TravelHotelSearchUITests", "TravelTripsUITests", "TravelBookingUITests"), "false"),
           ]
           flow = os.environ["FLOW"]
-          include = [
-            {"key": k, "name": n, "tests": ts, "camera": c}
-            for k, n, ts, c in rows if flow in ("all", k)
-          ]
+          if flow == "all":
+            # Everything in ONE build: one app/suite upload, one BrowserStack build.
+            include = [{
+              "key": "all",
+              "name": "All tests",
+              "tests": "",  # empty = run the whole suite
+              "camera": "true",
+            }]
+          else:
+            include = [
+              {"key": k, "name": n, "tests": ts, "camera": c}
+              for k, n, ts, c in rows if k == flow
+            ]
           print("matrix=" + json.dumps({"include": include}))
           PY
 
@@ -96,14 +133,35 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Mask credentials
+      # Mask first, before any other step can print a value. Inputs override secrets.
+      # Values are read from env (never interpolated into the script) and the
+      # resolved pair is exported to later steps via GITHUB_ENV.
+      - name: Resolve and mask credentials
+        env:
+          IN_USER: ${{ github.event.inputs.bs_username }}
+          IN_KEY: ${{ github.event.inputs.bs_access_key }}
+          SECRET_USER: ${{ secrets.BROWSERSTACK_USERNAME }}
+          SECRET_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: |
-          echo "::add-mask::${{ secrets.BROWSERSTACK_USERNAME }}"
-          echo "::add-mask::${{ secrets.BROWSERSTACK_ACCESS_KEY }}"
+          for v in "$IN_USER" "$IN_KEY" "$SECRET_USER" "$SECRET_KEY"; do
+            [ -n "$v" ] && echo "::add-mask::$v"
+          done
+          U="${IN_USER:-$SECRET_USER}"
+          K="${IN_KEY:-$SECRET_KEY}"
+          if [ -z "$U" ] || [ -z "$K" ]; then
+            echo "::error::No BrowserStack credentials. Manual runs require the bs_username and bs_access_key inputs; push/PR runs need the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY secrets."
+            exit 1
+          fi
+          if { [ -n "$IN_USER" ] && [ -z "$IN_KEY" ]; } || { [ -z "$IN_USER" ] && [ -n "$IN_KEY" ]; }; then
+            echo "::error::Provide both bs_username and bs_access_key, or neither."
+            exit 1
+          fi
+          {
+            echo "BROWSERSTACK_USERNAME=$U"
+            echo "BROWSERSTACK_ACCESS_KEY=$K"
+          } >> "$GITHUB_ENV"
       - name: Run on BrowserStack
         env:
-          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
-          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
           # Optional repository variables (Settings -> Variables):
           #   APP_URL          bs:// id of an already uploaded app (skips the upload)
           #   CAMERA_MEDIA_URL bs:// id of media for camera injection

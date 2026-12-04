@@ -2,14 +2,17 @@
 # Build the XCUITest runner, upload app + suite to App Automate and start a build.
 # Usage: scripts/browserstack_run.sh <build-name> <only-testing,comma,separated> [capability flags...]
 # Env (required): BROWSERSTACK_USERNAME, BROWSERSTACK_ACCESS_KEY
-# Env (optional): DEVICES (default "iPhone 15-17"), APP_PATH, PROJECT_NAME,
-#                 CAMERA_INJECTION=true + CAMERA_MEDIA_URL=bs://<media id>, WCAG_VERSION, APP_URL
+# Env (optional): DEVICES (default "iPhone 17-26"), APP_PATH, PROJECT_NAME, WCAG_VERSION, APP_URL,
+#                 CAMERA_INJECTION=true (injects CAMERA_MEDIA_URL, or uploads CAMERA_MEDIA_FILE,
+#                 default sample-files/sample-image.jpg, when no media id is given)
+# An empty <only-testing> runs the whole suite in ONE build.
 set -euo pipefail
 
 BUILD_NAME="${1:?build name required}"
 ONLY_TESTING="${2:-}"
 DEVICES="${DEVICES:-iPhone 17-26}"
 APP_PATH="${APP_PATH:-app/nexus-demo.ipa}"
+CAMERA_MEDIA_FILE="${CAMERA_MEDIA_FILE:-sample-files/sample-image.jpg}"
 PROJECT_NAME="${PROJECT_NAME:-Nexus_XCUI test}"
 : "${BROWSERSTACK_USERNAME:?missing}" "${BROWSERSTACK_ACCESS_KEY:?missing}"
 
@@ -41,6 +44,12 @@ if [ -z "${APP_URL:-}" ]; then
   echo "Uploading app..."
   APP_URL=$(bs_curl -X POST "$API/upload" -F "file=@$APP_PATH" | python3 -c 'import sys,json;print(json.load(sys.stdin)["app_url"])')
 fi
+# Camera injection media: use CAMERA_MEDIA_URL if given, otherwise upload the sample image.
+if [ "${CAMERA_INJECTION:-}" = "true" ] && [ -z "${CAMERA_MEDIA_URL:-}" ] && [ -f "$CAMERA_MEDIA_FILE" ]; then
+  echo "Uploading camera media ($CAMERA_MEDIA_FILE)..."
+  CAMERA_MEDIA_URL=$(bs_curl -X POST "$API/upload-media" -F "file=@$CAMERA_MEDIA_FILE" | python3 -c 'import sys,json;print(json.load(sys.stdin)["media_url"])')
+  export CAMERA_MEDIA_URL
+fi
 echo "Uploading test suite..."
 SUITE_URL=$(bs_curl -X POST "$API/xcuitest/v2/test-suite" \
   -F "file=@Nexus-app/build/Build/Products/Nexus-appUITests-Runner.zip" | python3 -c 'import sys,json;print(json.load(sys.stdin)["test_suite_url"])')
@@ -69,7 +78,7 @@ if e["ONLY_TESTING"]:
 # supported for XCUITest on App Automate (Maestro only), so it is never requested.
 if e.get("CAMERA_INJECTION") == "true" and e.get("CAMERA_MEDIA_URL"):
     p["enableCameraImageInjection"] = True
-    p["cameraInjectionMedia"] = e["CAMERA_MEDIA_URL"]
+    p["cameraInjectionMedia"] = [e["CAMERA_MEDIA_URL"]]  # the API takes a list of media:// urls
 print(json.dumps(p))
 PY
 )

@@ -13,7 +13,7 @@ final class StandaloneOTPUITests: StandaloneUITestCase {
         openFeature(.otp)
         enter(NexusData.phone, into: field("Phone number"))
         tap(button("Send OTP"))
-        waitFor(text("Enter the 6-digit code"))
+        waitFor(field("Digit 1 of 6"))
         enterOTP()
         waitFor(text("Verified successfully"))
     }
