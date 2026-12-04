@@ -90,25 +90,25 @@ jobs:
           T = "Nexus-appUITests/"
           def t(*names): return ",".join(T + n for n in names)
           rows = [
-            # key, display name, tests, camera injection
-            ("image", "Image injection", t("StandaloneImageInjectionUITests"), "true"),
-            ("video", "Video injection", t("StandaloneVideoInjectionUITests"), "true"),
-            ("audio", "Audio injection", t("StandaloneAudioInjectionUITests"), "false"),
-            ("file", "File transfer", t("StandaloneMediaUITests"), "false"),
-            ("qr", "QR scanner", t("StandaloneQRScannerUITests"), "true"),
-            ("biometric", "Biometric", t("StandaloneBiometricUITests"), "false"),
-            ("network", "Network and GPS", t("StandaloneNetworkUITests", "StandaloneGPSUITests"), "false"),
-            ("auth", "Auth", t("LoginUITests", "OTPVerificationUITests"), "false"),
-            ("global", "Global", t("GlobalBehaviourUITests"), "false"),
-            ("ecommerce", "Ecommerce", t("EcommerceBrowseUITests", "EcommerceCartUITests", "EcommerceCheckoutUITests", "EcommerceProfileUITests"), "false"),
-            ("healthcare", "Healthcare", t("HealthcareHomeUITests", "HealthcareAppointmentsUITests", "HealthcareRecordsUITests", "HealthcareNearbyAndProfileUITests"), "false"),
-            ("bfsi", "BFSI", t("BFSIDashboardUITests", "BFSIAccountDetailUITests", "BFSIATMFinderUITests", "BFSITransferUITests", "BFSIApplePayUITests", "BFSIKYCUITests", "BFSIProfileUITests"), "false"),
-            ("travel", "Travel", t("TravelHomeUITests", "TravelFlightSearchUITests", "TravelHotelSearchUITests", "TravelTripsUITests", "TravelBookingUITests"), "false"),
+            # key, display name, tests, camera injection, biometric
+            ("image", "Image injection", t("StandaloneImageInjectionUITests"), "true", "false"),
+            ("video", "Video injection", t("StandaloneVideoInjectionUITests"), "true", "false"),
+            ("audio", "Audio injection", t("StandaloneAudioInjectionUITests"), "false", "false"),
+            ("file", "File transfer", t("StandaloneMediaUITests"), "false", "false"),
+            ("qr", "QR scanner", t("StandaloneQRScannerUITests"), "true", "false"),
+            ("biometric", "Biometric", t("StandaloneBiometricUITests"), "false", "true"),
+            ("network", "Network and GPS", t("StandaloneNetworkUITests", "StandaloneGPSUITests"), "false", "false"),
+            ("auth", "Auth", t("LoginUITests", "OTPVerificationUITests"), "false", "false"),
+            ("global", "Global", t("GlobalBehaviourUITests"), "false", "false"),
+            ("ecommerce", "Ecommerce", t("EcommerceBrowseUITests", "EcommerceCartUITests", "EcommerceCheckoutUITests", "EcommerceProfileUITests"), "false", "false"),
+            ("healthcare", "Healthcare", t("HealthcareHomeUITests", "HealthcareAppointmentsUITests", "HealthcareRecordsUITests", "HealthcareNearbyAndProfileUITests"), "false", "false"),
+            ("bfsi", "BFSI", t("BFSIDashboardUITests", "BFSIAccountDetailUITests", "BFSIATMFinderUITests", "BFSITransferUITests", "BFSIApplePayUITests", "BFSIKYCUITests", "BFSIProfileUITests"), "false", "false"),
+            ("travel", "Travel", t("TravelHomeUITests", "TravelFlightSearchUITests", "TravelHotelSearchUITests", "TravelTripsUITests", "TravelBookingUITests"), "false", "false"),
           ]
           flow = os.environ["FLOW"]
           include = [
-            {"key": k, "name": n, "tests": ts, "camera": c}
-            for k, n, ts, c in rows if flow in ("all", k)
+            {"key": k, "name": n, "tests": ts, "camera": c, "biometric": b}
+            for k, n, ts, c, b in rows if flow in ("all", k)
           ]
           print("matrix=" + json.dumps({"include": include}))
           PY
@@ -156,6 +156,8 @@ jobs:
           #   CAMERA_MEDIA_URL bs:// id of media for camera injection
           APP_URL: ${{ vars.APP_URL }}
           CAMERA_INJECTION: ${{ matrix.camera }}
+          # true only for the Biometric row: enables BrowserStack's injected Pass/Fail/Cancel alert
+          BIOMETRIC: ${{ matrix.biometric }}
           CAMERA_MEDIA_URL: ${{ vars.CAMERA_MEDIA_URL }}
           # Passed via env (not pasted into the script text) so quotes/# in values can't break the shell.
           FLOW_NAME: ${{ matrix.name }}
