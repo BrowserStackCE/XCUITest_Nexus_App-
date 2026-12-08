@@ -1,0 +1,984 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "BrowserstackSwiftSDK",
+    "printedName": "BrowserstackSwiftSDK",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BrowserstackSwiftSDK",
+        "printedName": "BrowserstackSwiftSDK",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BrowserstackSwiftSDK",
+                "printedName": "BrowserstackSwiftSDK.BrowserstackSwiftSDK",
+                "usr": "c:@M@BrowserstackSwiftSDK@objc(cs)BrowserstackSwiftSDK"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@BrowserstackSwiftSDK@objc(cs)BrowserstackSwiftSDK(im)init",
+            "mangledName": "$s20BrowserstackSwiftSDKAACABycfc",
+            "moduleName": "BrowserstackSwiftSDK",
+            "overriding": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@BrowserstackSwiftSDK@objc(cs)BrowserstackSwiftSDK",
+        "mangledName": "$s20BrowserstackSwiftSDKAAC",
+        "moduleName": "BrowserstackSwiftSDK",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "AccessibilityUtils",
+        "printedName": "AccessibilityUtils",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "performAccessibilityScan",
+            "printedName": "performAccessibilityScan(commandName:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:20BrowserstackSwiftSDK18AccessibilityUtilsO07performD4Scan11commandNameySSSg_tFZ",
+            "mangledName": "$s20BrowserstackSwiftSDK18AccessibilityUtilsO07performD4Scan11commandNameySSSg_tFZ",
+            "moduleName": "BrowserstackSwiftSDK",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getResultsSummary",
+            "printedName": "getResultsSummary()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:20BrowserstackSwiftSDK18AccessibilityUtilsO17getResultsSummarySDySSypGyFZ",
+            "mangledName": "$s20BrowserstackSwiftSDK18AccessibilityUtilsO17getResultsSummarySDySSypGyFZ",
+            "moduleName": "BrowserstackSwiftSDK",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getResults",
+            "printedName": "getResults()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[[Swift.String : Any]]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:20BrowserstackSwiftSDK18AccessibilityUtilsO10getResultsSaySDySSypGGyFZ",
+            "mangledName": "$s20BrowserstackSwiftSDK18AccessibilityUtilsO10getResultsSaySDySSypGGyFZ",
+            "moduleName": "BrowserstackSwiftSDK",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:20BrowserstackSwiftSDK18AccessibilityUtilsO",
+        "mangledName": "$s20BrowserstackSwiftSDK18AccessibilityUtilsO",
+        "moduleName": "BrowserstackSwiftSDK",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "ObjectiveC.runtime",
+        "printedName": "ObjectiveC.runtime",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "ObjectiveC.runtime",
+        "printedName": "ObjectiveC.runtime",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "ObjectiveC",
+        "printedName": "ObjectiveC",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "XCTest",
+        "printedName": "XCTest",
+        "declKind": "Import",
+        "moduleName": "BrowserstackSwiftSDK"
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/BrowserstackSwiftSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 46,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/BrowserstackSwiftSDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 85,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/BrowserstackSwiftSDK.swift",
+      "kind": "BooleanLiteral",
+      "offset": 176,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/CurrentTestMap.swift",
+      "kind": "Dictionary",
+      "offset": 111,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/CurrentTestMap.swift",
+      "kind": "StringLiteral",
+      "offset": 167,
+      "length": 33,
+      "value": "\"com.browserstack.currentTestMap\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/accessibilityPolling.swift",
+      "kind": "FloatLiteral",
+      "offset": 409,
+      "length": 4,
+      "value": "30.0"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/constants.swift",
+      "kind": "StringLiteral",
+      "offset": 33,
+      "length": 50,
+      "value": "\"https:\/\/collector-observability.browserstack.com\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/constants.swift",
+      "kind": "StringLiteral",
+      "offset": 105,
+      "length": 14,
+      "value": "\"api\/v1\/event\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/constants.swift",
+      "kind": "StringLiteral",
+      "offset": 141,
+      "length": 14,
+      "value": "\"api\/v1\/batch\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/constants.swift",
+      "kind": "StringLiteral",
+      "offset": 182,
+      "length": 20,
+      "value": "\"api\/v1\/screenshots\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/constants.swift",
+      "kind": "StringLiteral",
+      "offset": 241,
+      "length": 20,
+      "value": "\"accessibility_info\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/helper.swift",
+      "kind": "StringLiteral",
+      "offset": 122,
+      "length": 16,
+      "value": "\"TestRunStarted\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/helper.swift",
+      "kind": "StringLiteral",
+      "offset": 166,
+      "length": 17,
+      "value": "\"TestRunFinished\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/helper.swift",
+      "kind": "StringLiteral",
+      "offset": 213,
+      "length": 19,
+      "value": "\"CBTSessionCreated\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "BooleanLiteral",
+      "offset": 154,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "BooleanLiteral",
+      "offset": 235,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 526,
+      "length": 108,
+      "value": "\"[\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 574,
+      "length": 1,
+      "value": "\"] [BrowserstackSwiftSDK] [Patch] swizzle failed for \""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 633,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 762,
+      "length": 98,
+      "value": "\"[\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 810,
+      "length": 1,
+      "value": "\"] [BrowserstackSwiftSDK] [Patch] swizzled \""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 859,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 981,
+      "length": 5,
+      "value": "\"tap\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1042,
+      "length": 5,
+      "value": "\"tap\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1084,
+      "length": 11,
+      "value": "\"doubleTap\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1157,
+      "length": 11,
+      "value": "\"doubleTap\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1295,
+      "length": 14,
+      "value": "\"twoFingerTap\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1436,
+      "length": 11,
+      "value": "\"typeText:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1588,
+      "length": 21,
+      "value": "\"press(forDuration:)\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1655,
+      "length": 11,
+      "value": "\"swipeLeft\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1728,
+      "length": 11,
+      "value": "\"swipeLeft\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1776,
+      "length": 12,
+      "value": "\"swipeRight\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1851,
+      "length": 12,
+      "value": "\"swipeRight\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1900,
+      "length": 9,
+      "value": "\"swipeUp\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 1969,
+      "length": 9,
+      "value": "\"swipeUp\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2015,
+      "length": 11,
+      "value": "\"swipeDown\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2088,
+      "length": 11,
+      "value": "\"swipeDown\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2301,
+      "length": 37,
+      "value": "\"adjust(toNormalizedSliderPosition:)\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2503,
+      "length": 26,
+      "value": "\"pinchWithScale:velocity:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2609,
+      "length": 28,
+      "value": "\"pinch(withScale:velocity:)\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2675,
+      "length": 22,
+      "value": "\"rotate:withVelocity:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2774,
+      "length": 25,
+      "value": "\"rotate(_:withVelocity:)\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2845,
+      "length": 7,
+      "value": "\"click\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 2910,
+      "length": 7,
+      "value": "\"click\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3070,
+      "length": 7,
+      "value": "\"hover\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3205,
+      "length": 13,
+      "value": "\"doubleClick\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3344,
+      "length": 12,
+      "value": "\"rightClick\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3466,
+      "length": 23,
+      "value": "\"performWithArguments:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3566,
+      "length": 23,
+      "value": "\"performWithArguments:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3627,
+      "length": 24,
+      "value": "\"typeKey:modifierFlags:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3730,
+      "length": 24,
+      "value": "\"typeKey:modifierFlags:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3792,
+      "length": 24,
+      "value": "\"scrollByDeltaX:deltaY:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/patch.swift",
+      "kind": "StringLiteral",
+      "offset": 3894,
+      "length": 24,
+      "value": "\"scrollByDeltaX:deltaY:\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/requestHandler.swift",
+      "kind": "FloatLiteral",
+      "offset": 908,
+      "length": 4,
+      "value": "30.0"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 262,
+      "length": 10,
+      "value": "\"XCUITest\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "Array",
+      "offset": 306,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "Array",
+      "offset": 344,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 383,
+      "length": 6,
+      "value": "\"test\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "Array",
+      "offset": 464,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "Dictionary",
+      "offset": 517,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 554,
+      "length": 9,
+      "value": "\"pending\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 618,
+      "length": 15,
+      "value": "\"observability\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 672,
+      "length": 23,
+      "value": "\"BS_TEST_OBSERVABILITY\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 714,
+      "length": 6,
+      "value": "\"true\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 731,
+      "length": 14,
+      "value": "\"app_automate\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "BooleanLiteral",
+      "offset": 747,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 761,
+      "length": 7,
+      "value": "\"percy\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "BooleanLiteral",
+      "offset": 770,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 785,
+      "length": 10,
+      "value": "\"automate\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "BooleanLiteral",
+      "offset": 797,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 812,
+      "length": 15,
+      "value": "\"accessibility\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 866,
+      "length": 18,
+      "value": "\"BS_ACCESSIBILITY\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 903,
+      "length": 6,
+      "value": "\"true\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "BooleanLiteral",
+      "offset": 959,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "Dictionary",
+      "offset": 2998,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 3023,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 3046,
+      "length": 5,
+      "value": "\"iOS\""
+    },
+    {
+      "filePath": "\/Users\/amaan\/Documents\/Work\/Current_Issues\/Observability\/Solutioning_POC\/SDK\/browserstack-swift-sdk\/Sources\/BrowserstackSwiftSDK\/testEvent.swift",
+      "kind": "StringLiteral",
+      "offset": 3071,
+      "length": 14,
+      "value": "\"app-automate\""
+    }
+  ]
+}
